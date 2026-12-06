@@ -3,32 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f7f4eb">
+  <meta name="theme-color" content="#f8f4e9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="同频唱片">
   <meta name="description" content="把你放进 30 个中文说唱名场面，看看 56 位 rapper 里谁最像你。">
   <title>测测你最像哪位 Rapper？ · 同频唱片</title>
   <link rel="icon" href="record-icon.png" type="image/png">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="flow.css">
+  <link rel="apple-touch-icon" href="record-icon.png">
+  <link rel="stylesheet" href="site.css?v=mobile1">
+  <link rel="stylesheet" href="flow.css?v=mobile1">
   <script defer src="quiz-data.js"></script>
   <script defer src="engine.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=mobile1"></script>
 </head>
 <body>
   <div id="tongpin-player">
     <header class="mast"><div class="wrap mast-inner">
-      <button class="wordmark brand-button" id="brand" type="button" aria-label="同频唱片，返回首页"><span class="record-mark" aria-hidden="true"></span>同频唱片 <span class="brand-en" lang="en">SIDE A</span></button>
+      <button class="wordmark brand-button" id="brand" type="button" aria-label="同频唱片，返回首页"><span class="record-mark" aria-hidden="true"></span>同频唱片</button>
       <button class="plain" id="booth-button" type="button">说唱点歌台 ↗</button>
     </div></header>
-    <main>
+    <main class="mobile-main">
       <section class="hero wrap" id="home" aria-labelledby="home-title">
         <div class="hero-copy">
-          <span class="section-kicker"><span class="live-dot"></span> 中文说唱人格测试</span>
-          <h1 id="home-title">测测你最像<br><span class="last-line">哪位 <em lang="en">Rapper</em><span class="punct">?</span></span></h1>
-          <p class="lead">当年写歌笑你打球烂的人，今天跟你一队。<br class="desktop-br">他伸手要球，你传不传？</p>
-          <div class="hero-actions"><button class="primary" type="button" id="start">开始测试 <span aria-hidden="true">↗</span></button><span class="time">30 个名场面 <i>·</i> 56 位 Rapper</span></div>
-          <button class="plain subtle" id="saved-result" type="button" hidden>查看上次结果 →</button>
+          <h1 id="home-title" tabindex="-1">测测你最像<br><span class="last-line">哪位 <em lang="en">Rapper<span class="punct">?</span></em></span></h1>
+          <p class="lead">当年写歌笑你打球烂的人，今天跟你一队。<br>他伸手要球，你传不传？</p>
         </div>
         <figure class="hero-art"><img src="sleeve.webp" width="1024" height="734" alt="橘红色唱片封套里露出半张黑胶唱片"></figure>
+        <div class="home-dock">
+          <p class="edition"><span><strong>30</strong> 个名场面</span><span><strong>56</strong> 位 Rapper</span></p>
+          <button class="primary" type="button" id="start">开始测试 <span aria-hidden="true">→</span></button>
+          <button class="plain subtle" id="saved-result" type="button" hidden>查看上次结果 →</button>
+        </div>
       </section>
       <section id="quiz" class="player-wrap" hidden aria-labelledby="q-title">
         <div class="player-top"><button type="button" class="plain minor" id="quiz-home">← 首页</button><span id="answered" class="time"></span></div>
@@ -42,14 +48,13 @@
       <section id="result" class="results wrap" hidden aria-label="人格测试结果"></section>
       <section id="booth" class="player-wrap" hidden aria-labelledby="booth-title">
         <button class="plain minor" id="booth-back" type="button">← 返回</button>
-        <div class="booth-heading"><span class="section-kicker"><span class="live-dot"></span> 同频唱片</span><h2 id="booth-title" tabindex="-1">说唱点歌台</h2>
+        <div class="booth-heading"><h2 id="booth-title" tabindex="-1">说唱点歌台</h2>
           <p class="lead">输入艺名找一首入门曲，也可以按今天的心情点歌。</p></div>
         <form id="booth-form"><label class="sr-only" for="request">输入艺名、歌曲或心情</label><input id="request" type="text" maxlength="80" placeholder="比如「想听点好玩的」或「万妮达」" autocomplete="off"><button class="primary" type="submit">点歌</button></form>
         <div class="suggestions" id="suggestions"></div><div id="reply" aria-live="polite"></div>
       </section>
       <noscript><p class="wrap">请开启浏览器的 JavaScript 后进行测试。</p></noscript>
     </main>
-    <footer class="wrap footer"><span class="footer-brand"><span class="tiny-record" aria-hidden="true"></span> 同频唱片</span><span>中文说唱人格测试</span></footer>
     <dialog id="poster-dialog" aria-labelledby="poster-title"><div class="dialog-inside">
       <button class="close" id="poster-close" aria-label="关闭" type="button">×</button><h2 id="poster-title">你的结果卡</h2>
       <img id="poster-image" alt="可保存的个人说唱结果卡"><div class="result-actions"><a class="primary" id="poster-link" download="同频唱片.png">保存图片 ↓</a><span class="fineprint">手机上也可以长按图片保存。</span></div>

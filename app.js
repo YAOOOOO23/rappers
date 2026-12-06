@@ -151,7 +151,13 @@
     const name=el("h1","",first.name);name.id="match-name";name.tabIndex=-1;
     const bottom=el("div","cover-bottom");bottom.append(el("span","",first.group));if(first.rare)bottom.append(el("span","rare","小众人格"));
     cover.append(top,el("p","your-match","你最像的中文 Rapper"),name,el("p","card-title",first.title),bottom);
-    const liner=el("div","liner");liner.append(el("span","section-kicker","你的歌词签名"),el("blockquote","lyric","“"+first.lyric+"”"),link(first.song,first.lyricURL));
+    const runner=el("div","runner-up");
+    const jump=button(second.name+" ↓","runner-name",()=>{
+      $("second-match").focus({preventScroll:true});
+      $("second-match").scrollIntoView({block:"start"});
+    });
+    runner.append(el("span","","你也有一点像"),jump);
+    const liner=el("div","liner");liner.append(el("span","section-kicker","你的歌词签名"),el("blockquote","lyric","“"+first.lyric+"”"),link(first.song,first.lyricURL),runner);
     const grid=el("div","result-grid");grid.append(cover,liner);
     const body=el("div","result-body"), actions=el("div","result-actions");
     actions.append(button("保存结果卡 ↓","primary",poster),button("再测一次","text-action",restart),
@@ -169,7 +175,9 @@
     const metrics=el("div","metric-list");
     axes.forEach(([title,low,high],i)=>{const m=el("div","metric-one");m.append(el("b","",title+" "+scores[i]+"/4"),el("span","",low+" ↔ "+high));metrics.append(m);});
     details.append(metrics);plot.append(details);
-    const other=el("section","result-block");other.append(el("h2","","你也有一点像 "+second.name),el("p","reading",second.reader));
+    const other=el("section","result-block"),otherTitle=el("h2","","你也有一点像 "+second.name);
+    otherTitle.id="second-match";otherTitle.tabIndex=-1;
+    other.append(otherTitle,el("p","reading",second.reader));
     const alternate=RapMatch.evidence(state.answers,RAP_DATA,second,first,leads.map(row=>row.question.num))[0];
     receipt(other,alternate);
     body.append(actions,reading,other,plot,el("p","fineprint","人物卡取材于公开作品与舞台表现，供娱乐。"));
